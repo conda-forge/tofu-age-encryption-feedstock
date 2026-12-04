@@ -14,7 +14,9 @@ build:
   number: 0
   script:
     - cd src
-    - go-licenses save . --save_path ../library_licenses
+    # go-licenses misreads filippo.io/nistec/internal/fiat's license
+    # It is a submodule and we get the license from the root repo
+    - go-licenses save . --save_path license-files --ignore filippo.io/nistec/internal/fiat
     - if: unix
       then: go build -v -o $PREFIX/bin/tofu-age-encryption -ldflags="-s -w"
       else: go build -v -o %LIBRARY_BIN%\tofu-age-encryption.exe -ldflags="-s"
@@ -22,9 +24,7 @@ build:
 requirements:
   build:
     - ${{ compiler("go-nocgo") }}
-    # go-licenses misreads filippo.io/nistec/internal/fiat's license
-    # It is a submodule and we get the license from the root repo
-    - go-licenses save . --save_path license-files --ignore filippo.io/nistec/internal/fiat
+    - go-licenses
 
 tests:
   - script: tofu-age-encryption version

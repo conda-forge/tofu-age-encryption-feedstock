@@ -22,7 +22,9 @@ build:
 requirements:
   build:
     - ${{ compiler("go-nocgo") }}
-    - go-licenses
+    # go-licenses misreads filippo.io/nistec/internal/fiat's license
+    # It is a submodule and we get the license from the root repo
+    - go-licenses save . --save_path license-files --ignore filippo.io/nistec/internal/fiat
 
 tests:
   - script: tofu-age-encryption version

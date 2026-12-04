@@ -1,5 +1,5 @@
 context:
-  version: "1.1.4"
+  version: "1.2.0"
 
 package:
   name: tofu-age-encryption
@@ -7,14 +7,16 @@ package:
 
 source:
   url: https://github.com/josh/tofu-age-encryption/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: d373b82f95ce429993c15fa5d768e091ec79e866ef6d9b410ff0813f18bdcbf0
+  sha256: d8bc2e76f394970c01919acd73d0547fb06aae1aee8478446ec439e2382c1e5a
   target_directory: src
 
 build:
   number: 0
   script:
     - cd src
-    - go-licenses save . --save_path ../library_licenses
+    # go-licenses misreads filippo.io/nistec/internal/fiat's license
+    # It is a submodule and we get the license from the root repo
+    - go-licenses save . --save_path ../library_licenses --ignore filippo.io/nistec/internal/fiat
     - if: unix
       then: go build -v -o $PREFIX/bin/tofu-age-encryption -ldflags="-s -w"
       else: go build -v -o %LIBRARY_BIN%\tofu-age-encryption.exe -ldflags="-s"

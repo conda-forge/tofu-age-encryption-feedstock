@@ -1,5 +1,5 @@
 context:
-  version: "1.2.0"
+  version: "1.2.1"
 
 package:
   name: tofu-age-encryption
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/josh/tofu-age-encryption/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: d8bc2e76f394970c01919acd73d0547fb06aae1aee8478446ec439e2382c1e5a
+  sha256: a87f7e18a7e6739a077c520f5a3e8d19efc6eaa0fe4cb38f50287e361a7f8eec
   target_directory: src
 
 build:
